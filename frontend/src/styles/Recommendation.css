@@ -229,6 +229,60 @@
   gap: 10px;
 }
 
+.paper-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(184, 115, 51, 0.24);
+}
+
+.paper-row {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+  padding: 22px 10px;
+  border-bottom: 1px solid rgba(184, 115, 51, 0.16);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.paper-row:hover {
+  border-bottom-color: rgba(184, 115, 51, 0.38);
+  background: linear-gradient(90deg, rgba(184, 115, 51, 0.08), transparent 85%);
+  transform: translateX(4px);
+}
+
+.paper-row__number {
+  color: rgba(214, 161, 93, 0.72);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.paper-row__content {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+}
+
+.paper-row .paper-card__top {
+  justify-content: flex-start;
+}
+
+.paper-row .paper-card__venue {
+  max-width: none;
+  text-align: left;
+}
+
+.paper-row .paper-card__title {
+  margin: 0;
+}
+
+.paper-row .book-card__note {
+  max-width: 760px;
+  line-height: 1.55;
+}
+
 .paper-card__type {
   padding: 4px 9px;
   border: 1px solid rgba(184, 115, 51, 0.35);
@@ -401,5 +455,26 @@
 
   .recommendation-card {
     padding: 18px;
+  }
+
+  .paper-row {
+    grid-template-columns: 38px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    padding: 20px 4px;
+  }
+
+  .paper-row:hover {
+    transform: none;
+  }
+
+  .paper-row .paper-link {
+    grid-column: 2;
+    margin-top: 2px;
+  }
+
+  .paper-row .paper-card__top {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }

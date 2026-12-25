@@ -212,15 +212,20 @@ export default function Recommendation() {
               </div>
             </div>
 
-            <div className="recommendation-grid paper-grid">
-              {papers.map((paper) => (
-                <article className="recommendation-card paper-card" key={paper.title}>
-                  <div className="paper-card__top">
-                    <span className="paper-card__type">Paper</span>
-                    <span className="paper-card__venue">{paper.venue}</span>
+            <div className="paper-list">
+              {papers.map((paper, index) => (
+                <article className="paper-row" key={paper.title}>
+                  <span className="paper-row__number" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div className="paper-row__content">
+                    <div className="paper-card__top">
+                      <span className="paper-card__type">Paper</span>
+                      <span className="paper-card__venue">{paper.venue}</span>
+                    </div>
+                    <h3 className="paper-card__title book-card__title">{paper.title}</h3>
+                    <p className="book-card__note">{paper.description}</p>
                   </div>
-                  <h3 className="paper-card__title book-card__title">{paper.title}</h3>
-                  <p className="book-card__note">{paper.description}</p>
                   <a
                     className="paper-link"
                     href={paper.href}

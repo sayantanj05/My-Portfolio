@@ -1,5 +1,10 @@
 /* Contact page (Neon Black) */
 
+.contact-page {
+  height: 100vh;
+  overflow: hidden;
+}
+
 .contact-container{
   max-width: 1000px;
   margin: 0 auto;

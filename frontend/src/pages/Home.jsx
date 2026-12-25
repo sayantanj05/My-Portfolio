@@ -255,7 +255,7 @@ export default function Home() {
                   DBMS
                 </span>
                 <span className="pill" role="listitem">
-                  Kotlin
+                  Cloud
                 </span>
                 <span className="pill" role="listitem">
                   System Design

@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import {
   FaFacebook,
   FaGithub,
@@ -8,7 +9,6 @@ import {
   FaWhatsapp,
 } from 'react-icons/fa6'
 import { FaEnvelope } from 'react-icons/fa6'
-import Footer from '../components/Footer.jsx'
 
 const contactItems = [
   { icon: <FaEnvelope />, text: 'sayantanj08@gmail.com' },
@@ -37,9 +37,17 @@ const socialLinks = [
 ]
 
 export default function Contact() {
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previousOverflow
+    }
+  }, [])
+
   return (
     <>
-      <main className="wrap">
+      <main className="wrap contact-page">
       <section className="contact-container" aria-label="Contact">
         <div className="contact-middle">
           <h1 className="contact-heading gradient-shift section-fadein">Contact Me</h1>
@@ -92,8 +100,6 @@ export default function Contact() {
         </div>
       </section>
     </main>
-
-    <Footer />
     </>
   )
 }
