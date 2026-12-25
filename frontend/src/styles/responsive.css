@@ -1,0 +1,55 @@
+@media (max-width: 900px) {
+  .tech-profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tech-row-center {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tech-row-center .tech-card {
+    width: 100%;
+    max-width: none;
+  }
+
+  .fun-facts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fun-fact-spacer {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-dossier {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-card {
+    flex-direction: column;
+  }
+
+  .about-content {
+    width: 100%;
+  }
+}
+
+@media (max-width: 980px) {
+  .contact-container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .contact-middle {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .contact-main-wrapper,
+  .contact-cta {
+    max-width: 100%;
+  }
+}

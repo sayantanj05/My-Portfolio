@@ -1,0 +1,25 @@
+/* ============================================================
+   Theme system: dark (neon) only
+   ============================================================ */
+
+/* ---------- Nav active underline (animated) ---------- */
+.nav-link { position: relative; }
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  height: 2px;
+  width: 0;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #B87333, #D6A15D);
+  border-radius: 999px;
+  transition: width .3s ease, box-shadow .3s ease;
+  pointer-events: none;
+}
+.nav-link:hover::after { width: 55%; }
+.nav-link.active::after { width: 70%; box-shadow: 0 0 12px rgba(184,115,51,.6); }
+
+
+
+
