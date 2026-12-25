@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { FaBook, FaFilePdf } from 'react-icons/fa6'
 import Footer from '../components/Footer.jsx'
 
@@ -147,16 +148,40 @@ const pdfUrl = (file) => `/Asset/Books_pdf/${encodeURIComponent(file)}`
 const imageUrl = (file) => `/Asset/Book_images/${encodeURIComponent(file)}`
 
 export default function Recommendation() {
+  useEffect(() => {
+    const items = Array.from(document.querySelectorAll('.recommendation-animate'))
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      items.forEach((item) => item.classList.add('is-visible'))
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        })
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' },
+    )
+
+    items.forEach((item) => observer.observe(item))
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <>
       <main className="wrap">
         <section className="recommendation-page" aria-label="Recommendations">
-          <header className="recommendation-hero">
+          <header className="recommendation-hero recommendation-animate">
             <h1 className="recommendation-title">Recommendations</h1>
           </header>
 
-          <section className="recommendation-section" aria-labelledby="courses-heading">
-            <div className="recommendation-section-head">
+          <section className="recommendation-section recommendation-animate" aria-labelledby="courses-heading">
+            <div className="recommendation-section-head recommendation-animate">
               <span className="recommendation-icon" aria-hidden="true">
                 <FaBook />
               </span>
@@ -167,9 +192,9 @@ export default function Recommendation() {
             </div>
 
             <div className="recommendation-grid course-grid">
-              {courses.map((course) => (
+              {courses.map((course, index) => (
                 <article
-                  className={`recommendation-card course-card${
+                  className={`recommendation-card recommendation-animate course-card${
                     course.provider.includes('NPTEL') ||
                     course.provider.includes('AWS') ||
                     course.provider.includes('TCS iON')
@@ -177,7 +202,10 @@ export default function Recommendation() {
                       : ''
                   }`}
                   key={course.title}
-                  style={{ '--course-logo': `url("${course.logo}")` }}
+                  style={{
+                    '--course-logo': `url("${course.logo}")`,
+                    '--item-index': index,
+                  }}
                 >
                   <div className="course-card__top">
                     <span className="course-card__type">Course</span>
@@ -198,8 +226,8 @@ export default function Recommendation() {
             </div>
           </section>
 
-          <section className="recommendation-section" aria-labelledby="papers-heading">
-            <div className="recommendation-section-head">
+          <section className="recommendation-section recommendation-animate" aria-labelledby="papers-heading">
+            <div className="recommendation-section-head recommendation-animate">
               <span className="recommendation-icon" aria-hidden="true">
                 <FaFilePdf />
               </span>
@@ -214,7 +242,11 @@ export default function Recommendation() {
 
             <div className="paper-list">
               {papers.map((paper, index) => (
-                <article className="paper-row" key={paper.title}>
+                <article
+                  className="paper-row recommendation-animate"
+                  key={paper.title}
+                  style={{ '--item-index': index }}
+                >
                   <span className="paper-row__number" aria-hidden="true">
                     {String(index + 1).padStart(2, '0')}
                   </span>
@@ -239,8 +271,8 @@ export default function Recommendation() {
             </div>
           </section>
 
-          <section className="recommendation-section" aria-labelledby="books-heading">
-            <div className="recommendation-section-head">
+          <section className="recommendation-section recommendation-animate" aria-labelledby="books-heading">
+            <div className="recommendation-section-head recommendation-animate">
               <span className="recommendation-icon" aria-hidden="true">
                 <FaBook />
               </span>
@@ -251,11 +283,14 @@ export default function Recommendation() {
             </div>
 
             <div className="recommendation-grid">
-              {books.map((book) => (
+              {books.map((book, index) => (
                 <article
-                  className={`recommendation-card book-card${book.image ? ' book-card--image' : ''}`}
+                  className={`recommendation-card recommendation-animate book-card${book.image ? ' book-card--image' : ''}`}
                   key={book.title}
-                  style={book.image ? { '--book-image': `url("${imageUrl(book.image)}")` } : undefined}
+                  style={{
+                    '--item-index': index,
+                    ...(book.image ? { '--book-image': `url("${imageUrl(book.image)}")` } : {}),
+                  }}
                 >
                   <h3 className="book-card__title">{book.title}</h3>
                   <p className="book-card__author">{book.author}</p>

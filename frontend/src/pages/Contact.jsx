@@ -55,7 +55,9 @@ export default function Contact() {
             Feel free to reach out for collaborations or job opportunities!
           </p>
 
-          <div className="contact-main-wrapper section-fadein rounded-3xl border border-amber-700/20 bg-white/5 p-6 shadow-2xl shadow-amber-700/10 backdrop-blur-xl sm:p-8">
+          <div
+            className="contact-main-wrapper section-fadein rounded-3xl border border-amber-700/20 bg-white/5 p-6 shadow-2xl shadow-amber-700/10 backdrop-blur-xl sm:p-8"
+          >
             <div className="contact-info">
               {contactItems.map((item) => (
                 <div className="contact-item" key={item.text}>

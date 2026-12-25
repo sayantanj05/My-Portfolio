@@ -6,6 +6,29 @@
   padding: 0 24px;
 }
 
+.recommendation-animate {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--item-index, 0) * 70ms);
+  will-change: opacity, transform;
+}
+
+.recommendation-animate.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.recommendation-card.recommendation-animate {
+  transform: translateY(20px) scale(0.985);
+}
+
+.recommendation-card.recommendation-animate.is-visible {
+  transform: translateY(0) scale(1);
+}
+
 .recommendation-hero {
   margin-bottom: 36px;
   text-align: center;
@@ -476,5 +499,23 @@
   .paper-row .paper-card__top {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recommendation-animate,
+  .recommendation-card.recommendation-animate,
+  .recommendation-card.recommendation-animate.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .recommendation-card,
+  .paper-row,
+  .course-link,
+  .paper-link,
+  .book-pdf-link {
+    transition: none;
   }
 }

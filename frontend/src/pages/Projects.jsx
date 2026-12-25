@@ -4,6 +4,45 @@ import Footer from '../components/Footer.jsx'
 
 const projects = [
   {
+    id: 'readmit-ai',
+    status: 'completed',
+    title: 'Hospital Readmission Prediction System using Supervised Machine Learning',
+    description:
+      'ReadmitAI is a full-stack ML app that predicts 30-day hospital readmission risk using a calibrated ensemble model (Random Forest + Gradient Boosting with soft voting), explained via permutation importance — served through a FastAPI backend and a React dashboard for single and batch predictions.',
+    tech: ['Python', 'Machine Learning', 'Data Analysis', 'React.js', 'EDA'],
+    code: 'https://github.com/sayantanj05/Hospital_Readmission',
+    image: '/Asset/Projects_images/hospital_readmit.jpg',
+    alt: 'ReadmitAI Hospital Readmission Prediction System',
+    imageLink: false,
+    progress: null,
+  },
+  {
+    id: 'govease-ai',
+    status: 'completed',
+    title: 'GovEase AI',
+    description:
+      'GovEase AI reduces the effort required to access government-related services by allowing users to enter their personal information once and reuse it across multiple processes.',
+    tech: ['Node.js', 'React.js', 'MongoDB', 'Express.js', 'REST APIs', 'Bootstrap'],
+    code: 'https://github.com/sayantanj05/GovEase',
+    image: '/Asset/Projects_images/GovEase.jpg',
+    alt: 'GovEase AI Government Services Platform',
+    imageLink: false,
+    progress: null,
+  },
+  {
+    id: 'pharmacy-stock',
+    status: 'completed',
+    title: 'Pharmacy Stock & Expiry Tracking System',
+    description:
+      'A full pharmacy operations platform for real-time inventory management, automated medicine expiry tracking, alternative medicine recommendations, order processing, and financial reporting, with secure role-based access for admins, shop owners, and customers.',
+    tech: ['Node.js', 'MongoDB', 'Microservices', 'React.js', 'Bootstrap', 'DBMS'],
+    code: 'https://github.com/sayantanj05/Pharmacy-',
+    image: '/Asset/Projects_images/pharmacy.jpg',
+    alt: 'Pharmacy Stock and Expiry Tracking System',
+    imageLink: false,
+    progress: null,
+  },
+  {
     id: 'goandstudy',
     status: 'completed',
     title: 'GoAndStudy: Smart Library Management with AI-Powered Book Recommendations System',
@@ -67,19 +106,6 @@ const projects = [
     imageStyle: { height: 280 },
     imageLink: false,
     progress: 40,
-  },
-  {
-    id: 'aura',
-    status: 'planned',
-    title: 'AuraFitness: Intelligent Gym Management System & Predictive Health Architecture',
-    description:
-      'Building an intelligent gym management system with AI-powered form correction, real-time biometric tracking, predictive health analytics, and context-aware fitness recommendations.',
-    tech: ['C++', 'Kotlin', 'PostgreSQL', 'ClickHouse', 'MediaPipe', 'ChromaDB'],
-    code: 'https://github.com/sayantanj05/AuraFitness',
-    image: '/Asset/Projects_images/GoAndStudy.png',
-    alt: 'AuraFitness',
-    imageLink: false,
-    progress: null,
   },
   {
     id: 'nexusgpt',
@@ -175,9 +201,35 @@ export default function Projects() {
     return () => cancelAnimationFrame(frame)
   }, [activeTab])
 
-  const visibleProjects = projects.filter(
-    (project) => activeTab === 'all' || project.status === activeTab,
+  const uniqueProjects = Array.from(
+    new Map(
+      projects.map((project) => [
+        project.title.trim().toLowerCase(),
+        project,
+      ]),
+    ).values(),
   )
+
+  const topProjectOrder = {
+    goandstudy: 0,
+    finguard: 1,
+    'readmit-ai': 2,
+    'govease-ai': 3,
+    stockflow: 4,
+  }
+
+  const visibleProjects = uniqueProjects
+    .filter((project) => activeTab === 'all' || project.status === activeTab)
+    .sort((a, b) => {
+      if (activeTab !== 'all') return 0
+      if (a.id in topProjectOrder || b.id in topProjectOrder) {
+        const aPriority = a.id in topProjectOrder ? topProjectOrder[a.id] : 100
+        const bPriority = b.id in topProjectOrder ? topProjectOrder[b.id] : 100
+        return aPriority - bPriority
+      }
+      const statusOrder = { completed: 0, 'in-progress': 1, planned: 2 }
+      return (statusOrder[a.status] ?? 9) - (statusOrder[b.status] ?? 9)
+    })
 
   return (
     <>
@@ -211,7 +263,7 @@ export default function Projects() {
       </section>
 
       <div className="projects-list" aria-label="Projects list">
-        {projects.map((project, index) => {
+        {visibleProjects.map((project, index) => {
           const isHidden = activeTab !== 'all' && project.status !== activeTab
 
           return (

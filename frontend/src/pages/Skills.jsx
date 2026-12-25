@@ -102,7 +102,11 @@ const softSkills = [
 
 function SkillTile({ icon, index }) {
   return (
-    <div className="skill-tile reveal" style={{ '--skill-index': index }} title={icon.tooltip}>
+    <div
+      className="skill-tile reveal"
+      style={{ '--skill-index': index }}
+      title={icon.tooltip}
+    >
       <img
         className="skill-tile-icon"
         src={icon.src}
@@ -116,7 +120,10 @@ function SkillTile({ icon, index }) {
 
 function SoftSkillCard({ icon, name, index }) {
   return (
-    <div className="soft-skill-card reveal" style={{ '--soft-index': index }}>
+    <div
+      className="soft-skill-card reveal"
+      style={{ '--soft-index': index }}
+    >
       <span className="soft-skill-icon" aria-hidden="true">
         {icon}
       </span>
