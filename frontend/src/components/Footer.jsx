@@ -4,7 +4,7 @@ export default function Footer({ theme = 'Neon Black Theme' }) {
   return (
     <footer className="site-footer">
       <div className="footer-left">
-        © 2026 Sayantan Jana | Built with {theme}
+        © 2027 Sayantan Jana | Built with {theme}
       </div>
       <a
         href="#top"
